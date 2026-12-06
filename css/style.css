@@ -849,3 +849,61 @@ section {
     font-size: 3rem;
   }
 }
+
+/* gothic font*/
+:root {
+  --fonte-titulo: 'UnifrakturMaguntia', cursive;
+}
+
+h1, h2, h3 {
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--texto);
+}
+
+.logo img {
+  height: 44px;
+  width: auto;
+  mix-blend-mode: screen; /* faz o fundo preto da imagem sumir */
+}
+
+.logo span {
+  background: var(--gradiente);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-logo {
+  width: min(280px, 60vw);
+  margin: 0 auto 0.5rem;
+  mix-blend-mode: screen;
+  animation: flutuar 5s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.hero-titulo {
+  letter-spacing: 2px;
+  font-size: clamp(3.5rem, 12vw, 9rem);
+}
+
+@media (max-width: 800px) {
+  .hero-titulo {
+    letter-spacing: 1px;
+  }
+}
