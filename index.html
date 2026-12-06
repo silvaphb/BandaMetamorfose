@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>METAMORFOSE | Site Oficial da Banda</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">METAMORFOSE</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" class="ativo">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#integrantes">Integrantes</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-brilho"></div>
+    <div class="hero-conteudo">
+      <p class="hero-pre">Somos a banda</p>
+      <h1 class="hero-titulo">METAMORFOSE</h1>
+      <p class="hero-frase">Toda transformação começa com um som.</p>
+      <div class="hero-botoes">
+        <a href="#sobre" class="btn btn-principal">Conheça a banda</a>
+        <a href="galeria.html" class="btn btn-contorno">Ver galeria</a>
+      </div>
+    </div>
+    <a href="#sobre" class="seta-baixo" aria-label="Rolar para baixo">↓</a>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <h2 class="titulo-secao revelar">Nossa História</h2>
+    <p class="subtitulo-secao revelar">De onde viemos e pra onde vamos.</p>
+
+    <div class="sobre-grid">
+      <div class="sobre-imagem revelar">
+        <img src="img/banda.jpg" alt="Foto da banda Metamorfose">
+      </div>
+
+      <div class="sobre-texto revelar">
+        <p>
+          A Metamorfose nasceu da vontade de transformar ideias em música.
+          Escreva aqui o começo da história de vocês: onde se conheceram,
+          como surgiu o nome e qual o estilo que a banda toca.
+        </p>
+        <p>
+          Aqui vai o segundo parágrafo: os shows que já fizeram, as
+          influências e o que vocês querem passar para o público.
+        </p>
+
+        <div class="numeros">
+          <div class="numero">
+            <strong>2024</strong>
+            <span>Ano de formação</span>
+          </div>
+          <div class="numero">
+            <strong>+2</strong>
+            <span>Shows realizados</span>
+          </div>
+          <div class="numero">
+            <strong>4</strong>
+            <span>Integrantes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="integrantes" id="integrantes">
+    <h2 class="titulo-secao revelar">A Formação</h2>
+    <p class="subtitulo-secao revelar">Clique em cada um para conhecer melhor.</p>
+
+    <div class="cards-grid">
+
+      <a href="integrante1.html" class="card-integrante revelar">
+        <img src="img/integrantes/integrante1.jpg" alt="Nome do integrante 1">
+        <div class="card-info">
+          <h3>Nome 1</h3>
+          <span>Vocal</span>
+        </div>
+      </a>
+
+      <a href="integrante2.html" class="card-integrante revelar">
+        <img src="img/integrantes/integrante2.jpg" alt="Nome do integrante 2">
+        <div class="card-info">
+          <h3>Nome 2</h3>
+          <span>Guitarra</span>
+        </div>
+      </a>
+
+      <a href="integrante3.html" class="card-integrante revelar">
+        <img src="img/integrantes/integrante3.jpg" alt="Nome do integrante 3">
+        <div class="card-info">
+          <h3>Nome 3</h3>
+          <span>Baixo</span>
+        </div>
+      </a>
+
+      <a href="integrante4.html" class="card-integrante revelar">
+        <img src="img/integrantes/integrante4.jpg" alt="Nome do integrante 4">
+        <div class="card-info">
+          <h3>Nome 4</h3>
+          <span>Bateria</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="chamada-galeria">
+    <div class="chamada-conteudo revelar">
+      <h2>Reviva cada show</h2>
+      <p>Confira as fotos dos palcos por onde a Metamorfose já passou.</p>
+      <a href="galeria.html" class="btn btn-principal">Abrir galeria</a>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <h2 class="titulo-secao revelar">Fale com a gente</h2>
+    <p class="subtitulo-secao revelar">Quer contratar a banda ou só mandar um oi?</p>
+
+    <div class="contato-box revelar">
+      <p>📧 <a href="mailto:contato@metamorfose.com">contato@metamorfose.com</a></p>
+      <p>📱 <a href="#">(00) 00000-0000</a></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="redes">
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Spotify</a>
+    </div>
+    <p>© <span id="ano">2025</span> METAMORFOSE. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria | METAMORFOSE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">METAMORFOSE</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#integrantes">Integrantes</a></li>
+        <li><a href="galeria.html" class="ativo">Galeria</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <header class="galeria-topo">
+    <h1 class="titulo-secao">Galeria</h1>
+    <p class="subtitulo-secao">Os palcos por onde a Metamorfose já passou.</p>
+
+    <div class="filtros">
+      <button class="filtro ativo" data-filtro="todos">Todos</button>
+      <button class="filtro" data-filtro="show1">Nome do Show 1</button>
+      <button class="filtro" data-filtro="show2">Nome do Show 2</button>
+      <button class="filtro" data-filtro="show3">Nome do Show 3</button>
+    </div>
+  </header>
+
+  <main class="galeria">
+    <div class="galeria-grid">
+
+      <figure class="galeria-item revelar" data-show="show1">
+        <img src="img/galeria/show1-01.jpg" alt="Show 1 - foto 1" data-legenda="Nome do Show 1 · Cidade, 2024">
+      </figure>
+
+      <figure class="galeria-item revelar" data-show="show1">
+        <img src="img/galeria/show1-02.jpg" alt="Show 1 - foto 2" data-legenda="Nome do Show 1 · Cidade, 2024">
+      </figure>
+
+      <figure class="galeria-item revelar" data-show="show1">
+        <img src="img/galeria/show1-03.jpg" alt="Show 1 - foto 3" data-legenda="Nome do Show 1 · Cidade, 2024">
+      </figure>
+
+      <figure class="galeria-item revelar" data-show="show2">
+        <img src="img/galeria/show2-01.jpg" alt="Show 2 - foto 1" data-legenda="Nome do Show 2 · Cidade, 2025">
+      </figure>
+
+      <figure class="galeria-item revelar" data-show="show2">
+        <img src="img/galeria/show2-02.jpg" alt="Show 2 - foto 2" data-legenda="Nome do Show 2 · Cidade, 2025">
+      </figure>
+
+      <figure class="galeria-item revelar" data-show="show2">
+        <img src="img/galeria/show2-03.jpg" alt="Show 2 - foto 3" data-legenda="Nome do Show 2 · Cidade, 2025">
+      </figure>
+
+      <figure class="galeria-item revelar" data-show="show3">
+        <img src="img/galeria/show3-01.jpg" alt="Show 3 - foto 1" data-legenda="Nome do Show 3 · Cidade, 2025">
+      </figure>
+
+      <figure class="galeria-item revelar" data-show="show3">
+        <img src="img/galeria/show3-02.jpg" alt="Show 3 - foto 2" data-legenda="Nome do Show 3 · Cidade, 2025">
+      </figure>
+
+      <figure class="galeria-item revelar" data-show="show3">
+        <img src="img/galeria/show3-03.jpg" alt="Show 3 - foto 3" data-legenda="Nome do Show 3 · Cidade, 2025">
+      </figure>
+
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-fechar" id="lbFechar" aria-label="Fechar">✕</button>
+    <button class="lb-seta lb-anterior" id="lbAnterior" aria-label="Foto anterior">‹</button>
+
+    <figure class="lb-conteudo">
+      <img src="" alt="" id="lbImagem">
+      <figcaption id="lbLegenda"></figcaption>
+    </figure>
+
+    <button class="lb-seta lb-proximo" id="lbProximo" aria-label="Próxima foto">›</button>
+  </div>
+
+  <footer class="footer">
+    <div class="redes">
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Spotify</a>
+    </div>
+    <p>© <span id="ano">2025</span> METAMORFOSE. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
