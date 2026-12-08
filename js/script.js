@@ -96,3 +96,64 @@ if (lightbox) {
     if (e.key === 'ArrowRight') mostrarFoto(atual + 1);
   });
 }
+
+// loja
+const produto = document.getElementById('produto');
+
+if (produto) {
+  const WHATSAPP = '558681011602';
+
+  const fotoPrincipal = document.getElementById('fotoPrincipal');
+  const miniaturas = document.querySelectorAll('.miniatura');
+  const tamanhos = document.querySelectorAll('.tamanho');
+  const avisoTamanho = document.getElementById('avisoTamanho');
+  const qtdEl = document.getElementById('qtd');
+  const nome = document.getElementById('produtoNome').textContent;
+  const preco = document.querySelector('.produto-preco').textContent;
+
+  let tamanhoEscolhido = null;
+  let quantidade = 1;
+
+  miniaturas.forEach(mini => {
+    mini.addEventListener('click', () => {
+      miniaturas.forEach(m => m.classList.remove('ativa'));
+      mini.classList.add('ativa');
+      fotoPrincipal.src = mini.dataset.src;
+    });
+  });
+
+  tamanhos.forEach(botao => {
+    botao.addEventListener('click', () => {
+      tamanhos.forEach(b => b.classList.remove('ativo'));
+      botao.classList.add('ativo');
+      tamanhoEscolhido = botao.dataset.tam;
+      avisoTamanho.classList.remove('visivel');
+    });
+  });
+
+  document.getElementById('mais').addEventListener('click', () => {
+    if (quantidade < 10) quantidade++;
+    qtdEl.textContent = quantidade;
+  });
+
+  document.getElementById('menos').addEventListener('click', () => {
+    if (quantidade > 1) quantidade--;
+    qtdEl.textContent = quantidade;
+  });
+
+  document.getElementById('btnComprar').addEventListener('click', () => {
+    if (!tamanhoEscolhido) {
+      avisoTamanho.classList.add('visivel');
+      return;
+    }
+
+    const mensagem =
+      `Olá! Quero comprar a ${nome} da Metamorfose.\n\n` +
+      `Tamanho: ${tamanhoEscolhido}\n` +
+      `Quantidade: ${quantidade}\n` +
+      `Valor unitário: ${preco}`;
+
+    const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+    window.open(link, '_blank');
+  });
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja | METAMORFOSE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="img/logo.png" alt="Logo Metamorfose">
+      <span>Metamorfose</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#integrantes">Integrantes</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="loja.html" class="ativo">Loja</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <header class="loja-topo">
+    <h1 class="titulo-secao">Loja</h1>
+    <p class="subtitulo-secao">Vista a Metamorfose. Produtos oficiais da banda.</p>
+  </header>
+
+  <main class="loja">
+    <div class="produto-grid" id="produto">
+
+      <div class="produto-galeria revelar">
+        <div class="produto-foto-principal">
+          <img src="img/loja/camisa/ft1_2026.jpeg" alt="Camisa Metamorfose - frente" id="fotoPrincipal">
+          <span class="selo">Disponível</span>
+        </div>
+
+        <div class="miniaturas">
+          <button class="miniatura ativa" data-src="img/loja/camisa/ft1_2026.jpeg" aria-label="Ver frente">
+            <img src="img/loja/camisa/ft1_2026.jpeg" alt="Frente">
+          </button>
+          <button class="miniatura" data-src="img/loja/camisa/ft2_2026.jpeg" aria-label="Ver costas">
+            <img src="img/loja/camisa/ft2_2026.jpeg" alt="Costas">
+          </button>
+        </div>
+      </div>
+
+      <div class="produto-info revelar">
+        <p class="produto-categoria">Vestuário</p>
+        <h2 class="produto-nome" id="produtoNome">Camisa Metamorfose</h2>
+        <p class="produto-preco">R$ 59,90</p>
+
+        <p class="produto-desc">
+          A camisa oficial da banda, com a borboleta e o nome em blackletter.
+          Primeira edição da camisa oficial da banda!
+        </p>
+
+        <p class="opcao-titulo">Tamanho</p>
+        <div class="tamanhos" id="tamanhos">
+          <button class="tamanho" data-tam="P">P</button>
+          <button class="tamanho" data-tam="M">M</button>
+          <button class="tamanho" data-tam="G">G</button>
+          <button class="tamanho" data-tam="GG">GG</button>
+        </div>
+        <p class="aviso-tamanho" id="avisoTamanho">Escolha um tamanho para continuar.</p>
+
+        <p class="opcao-titulo">Quantidade</p>
+        <div class="quantidade">
+          <button id="menos" aria-label="Diminuir">−</button>
+          <span id="qtd">1</span>
+          <button id="mais" aria-label="Aumentar">+</button>
+        </div>
+
+        <button class="btn btn-principal btn-comprar" id="btnComprar">Comprar pelo WhatsApp</button>
+
+        <ul class="produto-detalhes">
+          <li><strong>Material</strong><span>100% algodão</span></li>
+          <li><strong>Estampa</strong><span>Serigrafia</span></li>
+          <li><strong>Entrega</strong><span>Combinar pelo WhatsApp</span></li>
+          <li><strong>Pagamento</strong><span>Pix ou cartão</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="em-breve revelar">
+      <h3>Mais produtos em breve</h3>
+      <p>Novidades a caminho. Fique de olho nas nossas redes.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="redes">
+      <a href="https://www.instagram.com/somos_metamorfose">Instagram</a>
+      <a href="#">Spotify</a>
+    </div>
+    <p>© <span id="ano">2025</span> METAMORFOSE. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
