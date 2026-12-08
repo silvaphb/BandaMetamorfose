@@ -42,6 +42,7 @@ Aplicação feita para desenvolver metodos de desenvolvimento e estruturação d
 **CREATED_AT:** Usado para desenvolvedores ou logs.
 
 O container aplica as migrações ao iniciar. Em um banco existente que ainda nao possui historico de migracoes do Django, a migração inicial é reconhecida com `--fake-initial` e as migrações seguintes são aplicadas normalmente.
+Se o deploy usar um comando de inicializacao personalizado, execute `python manage.py migrate --fake-initial --noinput` antes de iniciar o servidor.
 
 ## RefreshToken:
 **ID:** Identificador unico por refresh token.
