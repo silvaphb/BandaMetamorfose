@@ -1,0 +1,49 @@
+# AuthAPI
+![build: complete](https://www.freewebtools.com/api/badge/build-complete-4c1.svg?style=plastic&labelColor=555)
+![type: study](https://www.freewebtools.com/api/badge/type-study-007ec6.svg?style=plastic&labelColor=555)
+
+Aplicação feita para desenvolver metodos de desenvolvimento e estruturação de projetos em conjunto com o estudo de autenticação Bearer do Django Ninja.
+
+# Endpoints
+## Auth
+```/api/v1/auth/login``` - Realiza login com email e senha retornando access token e refresh token do acesso da conta.
+
+```/api/v1/auth/refresh``` - Usa o refresh token para realizar a criação de um novo access token e retorna o mesmo.
+
+## User
+```/api/v1/user/register``` - Realiza registro do usuario no banco de dados com email e senha (Criptografada).
+
+```api/v1/user/update``` - Realiza atualização na conta do usuario logado.
+
+```api/v1/user/my_info``` - Retorna as informações da conta do usuario logado.
+
+```api/v1/user/{id}``` - Usada por desenvolvedor para pegar informações de determinado usuario por ID.
+
+# Tabelas
+## User:
+**ID:** Identificador unico por usuario.
+
+**EMAIL:** Principal forma de cadastrar usuarios e realizar login.
+
+**PASSWORD:** Senha que verifica se é o dono daquela conta (Criptografada).
+
+**CREATED_AT:** Usado para desenvolvedores ou logs.
+
+## RefreshToken:
+**ID:** Identificador unico por refresh token.
+
+**TOKEN:** Guarda o refresh token referente a entidade.
+
+**USER:** Referencia o usuario de posse desse refresh token.
+
+**ACTIVE:** Status do refresh token usado para revogar determinado token caso necessario.
+
+**CREATED_AT:** Usado para desenvolvedores ou logs.
+
+## Topicos aprendidos:
+- Estruturação de aplicações API
+- Metodos de desenvolvimento hexagonal
+- Autenticação Bearer do Django Ninja
+
+
+__Primeira aplicação utilizando esse metodos__
