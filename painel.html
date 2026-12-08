@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel | METAMORFOSE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="painel-oculto" id="corpo">
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="img/logo.png" alt="Logo Metamorfose">
+      <span>Metamorfose</span>
+    </a>
+    <button class="btn btn-contorno btn-sair" id="btnSair">Sair</button>
+  </header>
+
+  <main class="painel">
+    <p class="perfil-funcao">Área da banda</p>
+    <h1 class="painel-titulo">Bem-vindo!</h1>
+    <p class="painel-email" id="painelEmail"></p>
+
+    <div class="painel-grid">
+      <div class="painel-card">
+        <h3>Integrantes</h3>
+        <p>Editar fotos, bios e curiosidades.</p>
+        <span class="em-breve-tag">Em breve</span>
+      </div>
+      <div class="painel-card">
+        <h3>Galeria</h3>
+        <p>Adicionar fotos dos shows.</p>
+        <span class="em-breve-tag">Em breve</span>
+      </div>
+      <div class="painel-card">
+        <h3>Loja</h3>
+        <p>Alterar preço, tamanhos e disponibilidade.</p>
+        <span class="em-breve-tag">Em breve</span>
+      </div>
+      <div class="painel-card">
+        <h3>Textos da home</h3>
+        <p>Editar a história e os números da banda.</p>
+        <span class="em-breve-tag">Em breve</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

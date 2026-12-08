@@ -11,6 +11,11 @@ class UserRepository(IUserRepository):
             defaults={
                 'email': user.email,
                 'password': user.password,
+                'avatar_url': user.avatar_url,
+                'biotext': user.biotext,
+                'description': user.description,
+                'ins': user.ins,
+                'social_link': user.social_link,
                 'created_at': user.created_at
             }
         )
@@ -35,6 +40,11 @@ class UserRepository(IUserRepository):
         return UserEntity(
             id=model.id,
             email=model.email,
+            avatar_url=model.avatar_url,
+            biotext=model.biotext,
+            description=model.description,
+            ins=model.ins,
+            social_link=model.social_link,
             password=model.password,
             created_at=model.created_at
         )

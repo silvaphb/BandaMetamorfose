@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from uuid import UUID
 from datetime import datetime
 from typing import Optional
@@ -6,11 +6,21 @@ from typing import Optional
 class UserInDTO(BaseModel):
     email: str
     password: str
+    avatar_url: str = ''
+    biotext: str = ''
+    description: str = ''
+    ins: list[str] = Field(default_factory=list)
+    social_link: str = ''
 
 class UserOutDTO(BaseModel):
     id: UUID
     email: str
     password: str
+    avatar_url: str
+    biotext: str
+    description: str
+    ins: list[str]
+    social_link: str
     created_at: datetime
 
     @classmethod
@@ -18,6 +28,11 @@ class UserOutDTO(BaseModel):
         return cls(
             id=entity.id,
             email=entity.email,
+            avatar_url=entity.avatar_url,
+            biotext=entity.biotext,
+            description=entity.description,
+            ins=entity.ins,
+            social_link=entity.social_link,
             password=entity.password,
             created_at=entity.created_at
         )
@@ -25,6 +40,11 @@ class UserOutDTO(BaseModel):
 class UserUpdateDTO(BaseModel):
     email: Optional[str] = None
     password: Optional[str] = None
+    avatar_url: Optional[str] = None
+    biotext: Optional[str] = None
+    description: Optional[str] = None
+    ins: Optional[list[str]] = None
+    social_link: Optional[str] = None
 
 class LoginInDTO(BaseModel):
     email: str

@@ -1225,3 +1225,229 @@ h1, h2, h3 {
     grid-template-columns: 1fr;
   }
 }
+
+/*  LOGIN  */
+.login-pagina {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem 5% 3rem;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(123, 44, 191, 0.4), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 78, 205, 0.2), transparent 50%),
+    var(--bg);
+}
+
+.login-caixa {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: rgba(30, 16, 51, 0.8);
+  border: 1px solid rgba(199, 125, 255, 0.3);
+  border-radius: 24px;
+  box-shadow: 0 0 60px rgba(123, 44, 191, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.login-logo {
+  width: 110px;
+  margin: 0 auto 0.5rem;
+  mix-blend-mode: screen;
+}
+
+.login-caixa h1 {
+  font-size: 2.6rem;
+  background: var(--gradiente);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-sub {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.login-caixa form {
+  text-align: left;
+}
+
+.login-caixa label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--lilas);
+}
+
+.login-caixa input {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.2rem;
+  background: var(--bg);
+  border: 1px solid var(--roxo);
+  border-radius: 12px;
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.login-caixa input:focus {
+  border-color: var(--magenta);
+  box-shadow: 0 0 15px rgba(255, 78, 205, 0.3);
+}
+
+.campo-senha {
+  position: relative;
+}
+
+.campo-senha input {
+  padding-right: 3rem;
+}
+
+.campo-senha button {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.55rem;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.campo-senha button:hover {
+  opacity: 1;
+}
+
+.login-msg {
+  min-height: 1.4rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--magenta);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.login-msg.visivel {
+  opacity: 1;
+}
+
+.login-msg.ok {
+  color: #7dffb3;
+}
+
+.btn-entrar {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+}
+
+.btn-entrar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.link-esqueci {
+  margin-top: 1.2rem;
+  background: none;
+  border: none;
+  color: var(--texto-suave);
+  font-family: var(--fonte-texto);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.link-esqueci:hover {
+  color: var(--lilas);
+}
+
+.link-voltar {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  transition: color 0.3s;
+}
+
+.link-voltar:hover {
+  color: var(--magenta);
+}
+
+/*  PAINEL  */
+.painel-oculto {
+  /* visibility: hidden; */
+}
+
+.painel {
+  min-height: 100vh;
+  padding: 9rem 8% 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.painel-titulo {
+  font-size: clamp(3rem, 8vw, 5rem);
+  line-height: 1;
+  background: var(--gradiente);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.painel-email {
+  margin: 0.5rem 0 3rem;
+  color: var(--texto-suave);
+}
+
+.painel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.painel-card {
+  position: relative;
+  padding: 2rem 1.5rem;
+  background: var(--card);
+  border: 1px solid rgba(199, 125, 255, 0.2);
+  border-radius: 20px;
+}
+
+.painel-card h3 {
+  font-size: 2rem;
+  color: var(--lilas);
+}
+
+.painel-card p {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.em-breve-tag {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 50px;
+  border: 1px dashed var(--magenta);
+  color: var(--magenta);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-sair {
+  padding: 0.6rem 1.5rem;
+  font-family: var(--fonte-texto);
+}

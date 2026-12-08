@@ -27,6 +27,16 @@ Aplicação feita para desenvolver metodos de desenvolvimento e estruturação d
 
 **PASSWORD:** Senha que verifica se é o dono daquela conta (Criptografada).
 
+**AVATAR_URL:** URL da imagem de perfil do usuario.
+
+**BIOTEXT:** Texto curto de biografia do usuario.
+
+**DESCRIPTION:** Descricao do usuario.
+
+**INS:** Lista de strings com os perfis do usuario no Instagram.
+
+**SOCIAL_LINK:** Link social do usuario.
+
 **CREATED_AT:** Usado para desenvolvedores ou logs.
 
 ## RefreshToken:

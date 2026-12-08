@@ -18,6 +18,11 @@ class RegisterUserUseCase:
 
         entity = UserEntity(
             email=dto.email,
+            avatar_url=dto.avatar_url,
+            biotext=dto.biotext,
+            description=dto.description,
+            ins=dto.ins,
+            social_link=dto.social_link,
             password=dto.password
         )
 
@@ -51,6 +56,14 @@ class UpdateUserUseCase:
         if dto.password:
             dto.password = self.cryptohash_service.hash(dto.password)
             entity.change_password(dto.password)
+
+        entity.update_profile(
+            avatar_url=dto.avatar_url,
+            biotext=dto.biotext,
+            description=dto.description,
+            ins=dto.ins,
+            social_link=dto.social_link,
+        )
 
         entity = self.user_repo.save(entity)
         return UserOutDTO.from_domain(entity)

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área da Banda | METAMORFOSE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVEGAÇÃO -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="img/logo.png" alt="Logo Metamorfose">
+      <span>Metamorfose</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#integrantes">Integrantes</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="loja.html">Loja</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- LOGIN -->
+  <main class="login-pagina">
+    <div class="login-caixa">
+      <img src="img/logo.png" alt="Borboleta Metamorfose" class="login-logo">
+      <h1>Área da Banda</h1>
+      <p class="login-sub">Acesso exclusivo para os integrantes.</p>
+
+      <form id="formLogin" novalidate>
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" required>
+
+        <label for="senha">Senha</label>
+        <div class="campo-senha">
+          <input type="password" id="senha" placeholder="••••••••" autocomplete="current-password" required>
+          <button type="button" id="verSenha" aria-label="Mostrar senha">👁</button>
+        </div>
+
+        <p class="login-msg" id="loginMsg" role="alert"></p>
+
+        <button type="submit" class="btn btn-principal btn-entrar" id="btnEntrar">Entrar</button>
+      </form>
+
+      <a href="index.html" class="link-voltar">← Voltar para o site</a>
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
