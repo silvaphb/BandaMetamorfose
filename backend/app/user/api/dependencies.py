@@ -1,7 +1,7 @@
 from dependency_injector import providers, containers
 from app.user.infrastructure.repository import UserRepository, RefreshTokenRepository
 from app.user.infrastructure.service import CryptoHashService, TokenService
-from app.user.application.use_cases import RegisterUserUseCase, ReturnWithIdUserUseCase, ReturnWithNameUserUseCase, UpdateUserUseCase, LoginUserUseCase, RefreshTokenMakeAccessUseCase
+from app.user.application.use_cases import RegisterUserUseCase, ReturnWithIdUserUseCase, ReturnAllUserUseCase, ReturnWithNameUserUseCase, UpdateUserUseCase, LoginUserUseCase, RefreshTokenMakeAccessUseCase
 
 class UserContainer(containers.DeclarativeContainer):
     user_repo = providers.Factory(UserRepository)
@@ -18,9 +18,14 @@ class UserContainer(containers.DeclarativeContainer):
     )
 
     return_with_name_use_case = providers.Factory(
-            ReturnWithNameUserUseCase,
+        ReturnWithNameUserUseCase,
+        user_repo = user_repo
+    )
+
+    return_all_use_case = providers.Factory(
+            ReturnAllUserUseCase,
             user_repo = user_repo
-        )
+    )
 
     update_use_case = providers.Factory(
         UpdateUserUseCase,

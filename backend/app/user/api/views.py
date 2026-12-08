@@ -4,7 +4,7 @@ from django.db.transaction import atomic
 from app.user.api.auth import Authentication
 from app.user.api.dependencies import AuthContainer, UserContainer
 from app.user.api.schemas import LoginIn, LoginOut, UserIn, UserOut, UserUpdate, RefreshTokenOut
-from typing import Optional
+from typing import Optional, List
 
 auth_router = Router()
 user_router = Router()
@@ -68,6 +68,14 @@ def by_name(request, name: str):
     response = use_case.execute(name)
 
     return 200, UserOut.from_domain(response)
+
+@user_router.get('/all', response={200: List[UserOut]})
+def all_users(request, name: str):
+    use_case = user_container.return_all_use_case()
+
+    responses = use_case.execute()
+
+    return 200, [UserOut.from_domain(response) for response in responses]
 
 @user_router.get('/{id}', response={200: UserOut})
 def find_user(request, id: UUID):

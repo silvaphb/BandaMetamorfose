@@ -21,6 +21,10 @@ class IUserRepository(ABC):
         ...
 
     @abstractmethod
+    def list_all(self) -> List[UserEntity]:
+        ...
+
+    @abstractmethod
     def verify_by_email(self, email: str) -> bool:
         ...
 

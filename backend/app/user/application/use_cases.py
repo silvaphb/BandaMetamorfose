@@ -4,6 +4,7 @@ from app.user.domain.exceptions import UserAlreadyExistsException, NotFoundUserE
 from app.user.domain.servicies import ICryptoHashService, ITokenService
 from app.user.domain.entities import UserEntity, RefreshTokenEntity
 from uuid import UUID
+from typing import List
 
 class RegisterUserUseCase:
     def __init__(self, user_repo: IUserRepository, cryptohash_service: ICryptoHashService):
@@ -56,6 +57,14 @@ class ReturnWithNameUserUseCase:
             raise NotFoundUserException('not found user with id')
 
         return UserOutDTO.from_domain(user)
+
+class ReturnAllUserUseCase:
+    def __init__(self, user_repo: IUserRepository):
+        self.user_repo = user_repo
+
+    def execute(self) -> List[UserOutDTO]:
+
+        return [UserOutDTO.from_domain(user) for user in self.user_repo.list_all()]
 
 class UpdateUserUseCase:
     def __init__(self, user_repo: IUserRepository, cryptohash_service: ICryptoHashService):
