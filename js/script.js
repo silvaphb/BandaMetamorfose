@@ -106,12 +106,15 @@ if (produto) {
   const fotoPrincipal = document.getElementById('fotoPrincipal');
   const miniaturas = document.querySelectorAll('.miniatura');
   const tamanhos = document.querySelectorAll('.tamanho');
+  const cores = document.querySelectorAll('.cor')
   const avisoTamanho = document.getElementById('avisoTamanho');
+  const avisoCor = document.getElementById('avisoCor');
   const qtdEl = document.getElementById('qtd');
   const nome = document.getElementById('produtoNome').textContent;
-  const preco = document.querySelector('.produto-preco').textContent;
+  const preco = Number(document.querySelector('.produto-preco').dataset.preco).toFixed(2);
 
   let tamanhoEscolhido = null;
+  let corEscolhida = null;
   let quantidade = 1;
 
   miniaturas.forEach(mini => {
@@ -127,6 +130,15 @@ if (produto) {
       tamanhos.forEach(b => b.classList.remove('ativo'));
       botao.classList.add('ativo');
       tamanhoEscolhido = botao.dataset.tam;
+      avisoTamanho.classList.remove('visivel');
+    });
+  });
+
+  cores.forEach(botao => {
+    botao.addEventListener('click', () => {
+      cores.forEach(c => c.classList.remove('ativo'));
+      botao.classList.add('ativo');
+      corEscolhida = botao.dataset.cor;
       avisoTamanho.classList.remove('visivel');
     });
   });
@@ -147,11 +159,20 @@ if (produto) {
       return;
     }
 
+    if (!corEscolhida) {
+      avisoCor.classList.add('visivel');
+      return;
+    }
+
+    console.log(preco * quantidade);
+
     const mensagem =
-      `Olá! Quero comprar a ${nome} da Metamorfose.\n\n` +
+      `Olá! Quero comprar a ${nome}.\n\n` +
       `Tamanho: ${tamanhoEscolhido}\n` +
       `Quantidade: ${quantidade}\n` +
-      `Valor unitário: ${preco}`;
+      `Cor: ${corEscolhida}\n` +
+      `Valor unitário: R$${preco}\n` +
+      `Valor total: R$${(preco * quantidade).toFixed(2)}`;
 
     const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
     window.open(link, '_blank');

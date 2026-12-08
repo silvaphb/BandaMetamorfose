@@ -1012,6 +1012,21 @@ h1, h2, h3 {
   margin-bottom: 1rem;
 }
 
+.produto-preco-antigo {
+  color: #808080;
+  font-size: 1.0rem;
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+  text-decoration: line-through;
+}
+
+.desconto-preco {
+  color: #eeff00;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+}
+
 .produto-desc {
   color: var(--texto-suave);
   margin-bottom: 2rem;
@@ -1023,13 +1038,14 @@ h1, h2, h3 {
   letter-spacing: 2px;
   color: var(--lilas);
   font-weight: 600;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
 }
 
 .tamanhos {
   display: flex;
   gap: 0.7rem;
   flex-wrap: wrap;
+  margin-bottom: 15px;
 }
 
 .tamanho {
@@ -1057,7 +1073,7 @@ h1, h2, h3 {
   box-shadow: 0 0 20px rgba(123, 44, 191, 0.5);
 }
 
-.aviso-tamanho {
+.aviso-erro {
   height: 1.4rem;
   margin: 0.4rem 0 1rem;
   font-size: 0.85rem;
@@ -1066,8 +1082,45 @@ h1, h2, h3 {
   transition: opacity 0.3s;
 }
 
-.aviso-tamanho.visivel {
+.aviso-erro.visivel {
   opacity: 1;
+}
+
+.subtitulo-cores {
+  font-size: 0.70rem;
+  margin-bottom: 10px;
+}
+
+.cores {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.cor {
+  width: 112px;
+  height: 56px;
+  border-radius: 12px;
+  border: 1px solid var(--roxo);
+  background: transparent;
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cor:hover {
+  border-color: var(--lilas);
+  color: var(--lilas);
+}
+
+.cor.ativo {
+  background: var(--gradiente);
+  border-color: transparent;
+  box-shadow: 0 0 20px rgba(123, 44, 191, 0.5);
 }
 
 .quantidade {
