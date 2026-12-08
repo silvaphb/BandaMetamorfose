@@ -15,7 +15,7 @@ async function iniciarPainel() {
     const usuario = resposta.data;
 
     document.getElementById('painelEmail').textContent =
-      `Logado como ${usuario.email || usuario.nome || 'integrante'}`;
+      `Logado como ${usuario.name || usuario.email || 'integrante'}`;
   } catch (erro) {
     // Se for 401, o interceptor já deslogou. Se for outro erro (API fora do ar):
     if (!erro.response || erro.response.status !== 401) {
