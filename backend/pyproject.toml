@@ -9,6 +9,7 @@ dependencies = [
     "django>=6.0.7",
     "django-ninja>=1.6.2",
     "dotenv>=0.9.9",
+    "gunicorn>=27.0.1",
     "passlib>=1.7.4",
     "psycopg2-binary>=2.9.12",
     "pyjwt>=2.13.0",
