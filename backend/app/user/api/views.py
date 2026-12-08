@@ -70,7 +70,7 @@ def by_name(request, name: str):
     return 200, UserOut.from_domain(response)
 
 @user_router.get('/all', response={200: List[UserOut]})
-def all_users(request, name: str):
+def all_users(request):
     use_case = user_container.return_all_use_case()
 
     responses = use_case.execute()
