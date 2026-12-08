@@ -39,6 +39,8 @@ Aplicação feita para desenvolver metodos de desenvolvimento e estruturação d
 
 **CREATED_AT:** Usado para desenvolvedores ou logs.
 
+Para aplicar as migrações em um banco existente que ainda nao possui historico de migracoes do Django, use `python manage.py migrate --fake-initial` a partir desta pasta.
+
 ## RefreshToken:
 **ID:** Identificador unico por refresh token.
 
