@@ -37,6 +37,8 @@ Aplicação feita para desenvolver metodos de desenvolvimento e estruturação d
 
 **FIRST_ON:** Data ou ano em que o usuario entrou na banda.
 
+**YEARS_OLD:** Idade do usuario em anos.
+
 **AVATAR_URL:** URL da imagem de perfil do usuario.
 
 **BIOTEXT:** Texto curto de biografia do usuario.

@@ -10,6 +10,7 @@ class User(models.Model):
     funcao = models.CharField(max_length=255, blank=True, default='')
     city = models.CharField(max_length=255, blank=True, default='')
     first_on = models.CharField(max_length=255, blank=True, default='')
+    years_old = models.IntegerField(default=0)
     avatar_url = models.TextField(blank=True, default='')
     biotext = models.TextField(blank=True, default='')
     description = models.TextField(blank=True, default='')

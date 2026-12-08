@@ -12,6 +12,7 @@ class UserEntity:
     funcao: str = field(default='')
     city: str = field(default='')
     first_on: str = field(default='')
+    years_old: int = field(default=0)
     avatar_url: str = field(default='')
     biotext: str = field(default='')
     description: str = field(default='')
@@ -34,6 +35,7 @@ class UserEntity:
         funcao: str | None = None,
         city: str | None = None,
         first_on: str | None = None,
+        years_old: int | None = None,
         avatar_url: str | None = None,
         biotext: str | None = None,
         description: str | None = None,
@@ -50,6 +52,8 @@ class UserEntity:
             self.city = city
         if first_on is not None:
             self.first_on = first_on
+        if years_old is not None:
+            self.years_old = years_old
         if avatar_url is not None:
             self.avatar_url = avatar_url
         if biotext is not None:

@@ -11,6 +11,7 @@ class UserInDTO(BaseModel):
     funcao: str = ''
     city: str = ''
     first_on: str = ''
+    years_old: int = 0
     avatar_url: str = ''
     biotext: str = ''
     description: str = ''
@@ -26,6 +27,7 @@ class UserOutDTO(BaseModel):
     funcao: str
     city: str
     first_on: str
+    years_old: int
     avatar_url: str
     biotext: str
     description: str
@@ -43,6 +45,7 @@ class UserOutDTO(BaseModel):
             funcao=entity.funcao,
             city=entity.city,
             first_on=entity.first_on,
+            years_old=entity.years_old,
             avatar_url=entity.avatar_url,
             biotext=entity.biotext,
             description=entity.description,
@@ -60,6 +63,7 @@ class UserUpdateDTO(BaseModel):
     funcao: Optional[str] = None
     city: Optional[str] = None
     first_on: Optional[str] = None
+    years_old: Optional[int] = None
     avatar_url: Optional[str] = None
     biotext: Optional[str] = None
     description: Optional[str] = None

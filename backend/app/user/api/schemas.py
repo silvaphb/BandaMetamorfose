@@ -13,6 +13,7 @@ class UserIn(Schema):
     funcao: str = ''
     city: str = ''
     first_on: str = ''
+    years_old: int = 0
     avatar_url: str = ''
     biotext: str = ''
     description: str = ''
@@ -27,6 +28,7 @@ class UserIn(Schema):
             funcao=self.funcao,
             city=self.city,
             first_on=self.first_on,
+            years_old=self.years_old,
             avatar_url=self.avatar_url,
             biotext=self.biotext,
             description=self.description,
@@ -44,6 +46,7 @@ class UserOut(Schema):
     funcao: str
     city: str
     first_on: str
+    years_old: int
     avatar_url: str
     biotext: str
     description: str
@@ -61,6 +64,7 @@ class UserOut(Schema):
             funcao=entity.funcao,
             city=entity.city,
             first_on=entity.first_on,
+            years_old=entity.years_old,
             avatar_url=entity.avatar_url,
             biotext=entity.biotext,
             description=entity.description,
@@ -78,6 +82,7 @@ class UserUpdate(Schema):
     funcao: Optional[str] = None
     city: Optional[str] = None
     first_on: Optional[str] = None
+    years_old: Optional[int] = None
     avatar_url: Optional[str] = None
     biotext: Optional[str] = None
     description: Optional[str] = None
@@ -92,6 +97,7 @@ class UserUpdate(Schema):
             funcao=self.funcao,
             city=self.city,
             first_on=self.first_on,
+            years_old=self.years_old,
             avatar_url=self.avatar_url,
             biotext=self.biotext,
             description=self.description,
