@@ -6,6 +6,7 @@ from typing import Optional
 class UserInDTO(BaseModel):
     email: str
     password: str
+    name: str = ''
     avatar_url: str = ''
     biotext: str = ''
     description: str = ''
@@ -16,6 +17,7 @@ class UserOutDTO(BaseModel):
     id: UUID
     email: str
     password: str
+    name: str
     avatar_url: str
     biotext: str
     description: str
@@ -28,6 +30,7 @@ class UserOutDTO(BaseModel):
         return cls(
             id=entity.id,
             email=entity.email,
+            name=entity.name,
             avatar_url=entity.avatar_url,
             biotext=entity.biotext,
             description=entity.description,
@@ -40,6 +43,7 @@ class UserOutDTO(BaseModel):
 class UserUpdateDTO(BaseModel):
     email: Optional[str] = None
     password: Optional[str] = None
+    name: Optional[str] = None
     avatar_url: Optional[str] = None
     biotext: Optional[str] = None
     description: Optional[str] = None

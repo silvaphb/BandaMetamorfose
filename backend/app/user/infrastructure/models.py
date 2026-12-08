@@ -5,6 +5,7 @@ class User(models.Model):
     id = models.UUIDField(primary_key=True, editable=False, default=uuid4)
     email = models.CharField(max_length=255)
     password = models.CharField(max_length=64)
+    name = models.CharField(max_length=255, blank=True, default='')
     avatar_url = models.TextField(blank=True, default='')
     biotext = models.TextField(blank=True, default='')
     description = models.TextField(blank=True, default='')

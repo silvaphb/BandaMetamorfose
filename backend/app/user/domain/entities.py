@@ -7,6 +7,7 @@ class UserEntity:
     id: UUID | None = field(default_factory=uuid4)
     email: str = field(default='')
     password: str = field(default='')
+    name: str = field(default='')
     avatar_url: str = field(default='')
     biotext: str = field(default='')
     description: str = field(default='')
@@ -24,12 +25,15 @@ class UserEntity:
 
     def update_profile(
         self,
+        name: str | None = None,
         avatar_url: str | None = None,
         biotext: str | None = None,
         description: str | None = None,
         ins: list[str] | None = None,
         social_link: str | None = None,
     ):
+        if name is not None:
+            self.name = name
         if avatar_url is not None:
             self.avatar_url = avatar_url
         if biotext is not None:

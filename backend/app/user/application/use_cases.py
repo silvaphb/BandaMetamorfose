@@ -18,6 +18,7 @@ class RegisterUserUseCase:
 
         entity = UserEntity(
             email=dto.email,
+            name=dto.name,
             avatar_url=dto.avatar_url,
             biotext=dto.biotext,
             description=dto.description,
@@ -58,6 +59,7 @@ class UpdateUserUseCase:
             entity.change_password(dto.password)
 
         entity.update_profile(
+            name=dto.name,
             avatar_url=dto.avatar_url,
             biotext=dto.biotext,
             description=dto.description,

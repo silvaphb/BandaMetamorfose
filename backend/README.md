@@ -27,6 +27,8 @@ Aplicação feita para desenvolver metodos de desenvolvimento e estruturação d
 
 **PASSWORD:** Senha que verifica se é o dono daquela conta (Criptografada).
 
+**NAME:** Nome do usuario.
+
 **AVATAR_URL:** URL da imagem de perfil do usuario.
 
 **BIOTEXT:** Texto curto de biografia do usuario.

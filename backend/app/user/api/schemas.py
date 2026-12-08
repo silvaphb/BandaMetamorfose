@@ -8,6 +8,7 @@ from typing import Optional
 class UserIn(Schema):
     email: str
     password: str
+    name: str = ''
     avatar_url: str = ''
     biotext: str = ''
     description: str = ''
@@ -17,6 +18,7 @@ class UserIn(Schema):
     def to_dto(self) -> UserInDTO:
         return UserInDTO(
             email=self.email,
+            name=self.name,
             avatar_url=self.avatar_url,
             biotext=self.biotext,
             description=self.description,
@@ -29,6 +31,7 @@ class UserOut(Schema):
     id: UUID
     email: str
     password: str
+    name: str
     avatar_url: str
     biotext: str
     description: str
@@ -41,6 +44,7 @@ class UserOut(Schema):
         return UserOut(
             id=entity.id,
             email=entity.email,
+            name=entity.name,
             avatar_url=entity.avatar_url,
             biotext=entity.biotext,
             description=entity.description,
@@ -53,6 +57,7 @@ class UserOut(Schema):
 class UserUpdate(Schema):
     email: Optional[str] = None
     password: Optional[str] = None
+    name: Optional[str] = None
     avatar_url: Optional[str] = None
     biotext: Optional[str] = None
     description: Optional[str] = None
@@ -62,6 +67,7 @@ class UserUpdate(Schema):
     def to_dto(self):
         return UserUpdateDTO(
             email=self.email,
+            name=self.name,
             avatar_url=self.avatar_url,
             biotext=self.biotext,
             description=self.description,
