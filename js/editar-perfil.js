@@ -107,19 +107,19 @@ window.addEventListener('beforeunload', (e) => {
 async function carregar() {
   try {
     // >>> ROTA QUE DEVOLVE O INTEGRANTE LOGADO <<<
-    const { data: u } = await api.get('/my_info');
+    const { data: u } = await api.get('/user/my_info');
 
     // >>> NOMES DOS CAMPOS: ajuste conforme a sua API <<<
     $('nome').value = u.name || '';
     $('funcao').value = u.funcao || '';
-    bio.value = u.bio || '';
+    bio.value = u.biotext || '';
     contBio.textContent = bio.value.length;
-    $('idade').value = u.idade ?? '';
+    $('idade').value = u.years_old ?? '';
     $('cidade').value = u.cidade || '';
-    $('instrumento').value = u.instrumento || '';
-    $('desde').value = u.desde ?? '';
-    $('instagram').value = u.instagram || '';
-    fotoPreview.src = urlDaFoto(u.foto);
+    $('instrumento').value = u.description || '';
+    $('desde').value = u.fisrt_on ?? '';
+    $('instagram').value = u.social_link || '';
+    fotoPreview.src = urlDaFoto(u.avatar_url);
 
     (u.curiosidades || []).forEach(c => adicionarCuriosidade(c));
     if (!lista.children.length) adicionarCuriosidade();
@@ -171,15 +171,15 @@ form.addEventListener('submit', async (e) => {
     .filter(Boolean);
 
   const dados = {
-    nome,
+    name: nome,
     funcao: $('funcao').value.trim(),
-    bio: bio.value.trim(),
-    idade: $('idade').value === '' ? null : Number($('idade').value),
-    cidade: $('cidade').value.trim(),
-    instrumento: $('instrumento').value.trim(),
-    desde: $('desde').value === '' ? null : Number($('desde').value),
-    instagram,
-    curiosidades
+    biotext: bio.value.trim(),
+    years_old: $('idade').value === '' ? null : Number($('idade').value),
+    city: $('cidade').value.trim(),
+    description: $('instrumento').value.trim(),
+    fisrt_on: $('desde').value === '' ? null : Number($('desde').value),
+    social_link: instagram,
+    ins: curiosidades
   };
 
   btnSalvar.disabled = true;
@@ -187,7 +187,7 @@ form.addEventListener('submit', async (e) => {
 
   try {
     // >>> ROTA PARA SALVAR OS DADOS (PUT ou PATCH) <<<
-    await api.put('/me', dados);
+    await api.patch('/user/update', dados);
 
     // Foto vai separada, como arquivo (multipart)
     if (fotoNova) {

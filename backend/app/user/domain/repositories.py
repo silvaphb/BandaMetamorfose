@@ -17,6 +17,10 @@ class IUserRepository(ABC):
         ...
 
     @abstractmethod
+    def find_by_name(self, name: str) -> UserEntity | None:
+        ...
+
+    @abstractmethod
     def verify_by_email(self, email: str) -> bool:
         ...
 

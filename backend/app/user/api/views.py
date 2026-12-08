@@ -61,6 +61,14 @@ def me(request):
 
     return 200, UserOut.from_domain(response)
 
+@user_router.get('/by_name', response={200: UserOut})
+def by_name(request, name: str):
+    use_case = user_container.return_with_name_use_case()
+
+    response = use_case.execute(name)
+
+    return 200, UserOut.from_domain(response)
+
 @user_router.get('/{id}', response={200: UserOut})
 def find_user(request, id: UUID):
     use_case = user_container.return_with_id_use_case()

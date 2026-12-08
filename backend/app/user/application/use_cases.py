@@ -46,6 +46,17 @@ class ReturnWithIdUserUseCase:
 
         return UserOutDTO.from_domain(user)
 
+class ReturnWithNameUserUseCase:
+    def __init__(self, user_repo: IUserRepository):
+        self.user_repo = user_repo
+
+    def execute(self, name: str) -> UserOutDTO:
+        user = self.user_repo.find_by_name(id)
+        if not user:
+            raise NotFoundUserException('not found user with id')
+
+        return UserOutDTO.from_domain(user)
+
 class UpdateUserUseCase:
     def __init__(self, user_repo: IUserRepository, cryptohash_service: ICryptoHashService):
         self.user_repo = user_repo

@@ -39,6 +39,12 @@ class UserRepository(IUserRepository):
         except User.DoesNotExist:
             return None
 
+    def find_by_name(self, name: str) -> UserEntity | None:
+        try:
+            return self.to_entity(User.object.filter(name=name).first())
+        except User.DoesNotExist:
+            raise None
+
     def verify_by_email(self, email: str) -> bool:
         return User.objects.filter(email=email).exists()
 

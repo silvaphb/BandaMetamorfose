@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integrante | METAMORFOSE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVEGAÇÃO -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="img/logo.png" alt="Logo Metamorfose">
+      <span>Metamorfose</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#integrantes" class="ativo">Integrantes</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="loja.html">Loja</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="perfil">
+    <a href="index.html#integrantes" class="voltar">← Voltar para a banda</a>
+
+    <!-- CARREGANDO -->
+    <div class="estado-pagina" id="estadoCarregando">
+      <img src="img/logo.png" alt="" class="estado-logo">
+      <p>Carregando...</p>
+    </div>
+
+    <!-- ERRO / NÃO ENCONTRADO -->
+    <div class="estado-pagina" id="estadoErro" hidden>
+      <h2 id="erroTitulo">Integrante não encontrado</h2>
+      <p id="erroTexto">Confira o endereço e tente de novo.</p>
+      <a href="index.html#integrantes" class="btn btn-principal">Ver a formação</a>
+    </div>
+
+    <!-- PERFIL -->
+    <div id="conteudo" hidden>
+      <div class="perfil-grid">
+
+        <div class="perfil-foto revelar">
+          <img src="img/logo.png" alt="" id="pFoto">
+        </div>
+
+        <div class="perfil-info revelar">
+          <p class="perfil-funcao" id="pFuncao"></p>
+          <h1 class="perfil-nome" id="pNome"></h1>
+
+          <div id="pBio"></div>
+
+          <ul class="perfil-dados" id="pDados"></ul>
+
+          <div id="blocoCuriosidades">
+            <h3 class="perfil-subtitulo">Curiosidades</h3>
+            <ul class="curiosidades" id="pCuriosidades"></ul>
+          </div>
+
+          <div class="perfil-redes" id="pRedes"></div>
+        </div>
+
+      </div>
+
+      <div class="perfil-navegacao" id="pNavegacao">
+        <a href="#" id="linkAnterior" hidden>← Anterior</a>
+        <a href="index.html#integrantes">Ver todos</a>
+        <a href="#" id="linkProximo" hidden>Próximo →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="redes">
+      <a href="#">Instagram</a>
+      <a href="#">Spotify</a>
+      <a href="login.html">Área da banda</a>
+    </div>
+    <p>© <span id="ano">2025</span> METAMORFOSE. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/integrante.js"></script>
+</body>
+</html>
