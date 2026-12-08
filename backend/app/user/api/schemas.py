@@ -9,6 +9,10 @@ class UserIn(Schema):
     email: str
     password: str
     name: str = ''
+    instrument: str = ''
+    funcao: str = ''
+    city: str = ''
+    first_on: str = ''
     avatar_url: str = ''
     biotext: str = ''
     description: str = ''
@@ -19,6 +23,10 @@ class UserIn(Schema):
         return UserInDTO(
             email=self.email,
             name=self.name,
+            instrument=self.instrument,
+            funcao=self.funcao,
+            city=self.city,
+            first_on=self.first_on,
             avatar_url=self.avatar_url,
             biotext=self.biotext,
             description=self.description,
@@ -32,6 +40,10 @@ class UserOut(Schema):
     email: str
     password: str
     name: str
+    instrument: str
+    funcao: str
+    city: str
+    first_on: str
     avatar_url: str
     biotext: str
     description: str
@@ -45,6 +57,10 @@ class UserOut(Schema):
             id=entity.id,
             email=entity.email,
             name=entity.name,
+            instrument=entity.instrument,
+            funcao=entity.funcao,
+            city=entity.city,
+            first_on=entity.first_on,
             avatar_url=entity.avatar_url,
             biotext=entity.biotext,
             description=entity.description,
@@ -58,6 +74,10 @@ class UserUpdate(Schema):
     email: Optional[str] = None
     password: Optional[str] = None
     name: Optional[str] = None
+    instrument: Optional[str] = None
+    funcao: Optional[str] = None
+    city: Optional[str] = None
+    first_on: Optional[str] = None
     avatar_url: Optional[str] = None
     biotext: Optional[str] = None
     description: Optional[str] = None
@@ -68,6 +88,10 @@ class UserUpdate(Schema):
         return UserUpdateDTO(
             email=self.email,
             name=self.name,
+            instrument=self.instrument,
+            funcao=self.funcao,
+            city=self.city,
+            first_on=self.first_on,
             avatar_url=self.avatar_url,
             biotext=self.biotext,
             description=self.description,

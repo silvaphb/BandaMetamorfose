@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar perfil | METAMORFOSE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="painel-oculto" id="corpo">
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="img/logo.png" alt="Logo Metamorfose">
+      <span>Metamorfose</span>
+    </a>
+    <button class="btn btn-contorno btn-sair" id="btnSair">Sair</button>
+  </header>
+
+  <main class="editar">
+    <a href="painel.html" class="voltar">← Voltar para o painel</a>
+
+    <p class="perfil-funcao">Área da banda</p>
+    <h1 class="painel-titulo">Meu perfil</h1>
+    <p class="painel-email">Essas informações aparecem na sua página pública.</p>
+
+    <form id="formPerfil" class="form-perfil" novalidate>
+
+      <!-- FOTO -->
+      <section class="form-bloco foto-bloco">
+        <img src="img/logo.png" alt="Sua foto" id="fotoPreview" class="foto-preview">
+        <div>
+          <h3>Foto</h3>
+          <p class="dica">JPG, PNG ou WEBP, até 2 MB.</p>
+          <input type="file" id="fotoInput" accept="image/jpeg,image/png,image/webp" hidden>
+          <button type="button" class="btn btn-contorno btn-pequeno" id="btnFoto">Escolher foto</button>
+        </div>
+      </section>
+
+      <!-- DADOS PRINCIPAIS -->
+      <section class="form-bloco">
+        <h3>Dados principais</h3>
+
+        <div class="form-linha">
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" maxlength="60" required>
+          </div>
+          <div class="campo">
+            <label for="funcao">Função na banda</label>
+            <input type="text" id="funcao" maxlength="40" placeholder="Vocal, Guitarra...">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="bio">Biografia</label>
+          <textarea id="bio" rows="6" maxlength="800"></textarea>
+          <span class="contador"><span id="contBio">0</span>/800</span>
+        </div>
+      </section>
+
+      <!-- FICHA -->
+      <section class="form-bloco">
+        <h3>Ficha</h3>
+
+        <div class="form-linha">
+          <div class="campo">
+            <label for="idade">Idade</label>
+            <input type="number" id="idade" min="0" max="120">
+          </div>
+          <div class="campo">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" maxlength="60">
+          </div>
+        </div>
+
+        <div class="form-linha">
+          <div class="campo">
+            <label for="instrumento">Instrumento</label>
+            <input type="text" id="instrumento" maxlength="40">
+          </div>
+          <div class="campo">
+            <label for="desde">Na banda desde</label>
+            <input type="number" id="desde" min="1990" max="2100" placeholder="2024">
+          </div>
+        </div>
+      </section>
+
+      <!-- CURIOSIDADES -->
+      <section class="form-bloco">
+        <h3>Curiosidades</h3>
+        <div id="listaCuriosidades"></div>
+        <button type="button" class="btn btn-contorno btn-pequeno" id="btnAddCuriosidade">+ Adicionar curiosidade</button>
+      </section>
+
+      <!-- REDES -->
+      <section class="form-bloco">
+        <h3>Redes sociais</h3>
+        <div class="campo">
+          <label for="instagram">Link do Instagram</label>
+          <input type="url" id="instagram" placeholder="https://instagram.com/seuuser">
+        </div>
+      </section>
+
+      <p class="login-msg" id="formMsg" role="alert"></p>
+
+      <div class="form-acoes">
+        <button type="submit" class="btn btn-principal" id="btnSalvar">Salvar alterações</button>
+        <a href="painel.html" class="btn btn-contorno">Cancelar</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/editar-perfil.js"></script>
+</body>
+</html>

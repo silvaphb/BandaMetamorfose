@@ -19,6 +19,10 @@ class RegisterUserUseCase:
         entity = UserEntity(
             email=dto.email,
             name=dto.name,
+            instrument=dto.instrument,
+            funcao=dto.funcao,
+            city=dto.city,
+            first_on=dto.first_on,
             avatar_url=dto.avatar_url,
             biotext=dto.biotext,
             description=dto.description,
@@ -60,6 +64,10 @@ class UpdateUserUseCase:
 
         entity.update_profile(
             name=dto.name,
+            instrument=dto.instrument,
+            funcao=dto.funcao,
+            city=dto.city,
+            first_on=dto.first_on,
             avatar_url=dto.avatar_url,
             biotext=dto.biotext,
             description=dto.description,

@@ -8,6 +8,10 @@ class UserEntity:
     email: str = field(default='')
     password: str = field(default='')
     name: str = field(default='')
+    instrument: str = field(default='')
+    funcao: str = field(default='')
+    city: str = field(default='')
+    first_on: str = field(default='')
     avatar_url: str = field(default='')
     biotext: str = field(default='')
     description: str = field(default='')
@@ -26,6 +30,10 @@ class UserEntity:
     def update_profile(
         self,
         name: str | None = None,
+        instrument: str | None = None,
+        funcao: str | None = None,
+        city: str | None = None,
+        first_on: str | None = None,
         avatar_url: str | None = None,
         biotext: str | None = None,
         description: str | None = None,
@@ -34,6 +42,14 @@ class UserEntity:
     ):
         if name is not None:
             self.name = name
+        if instrument is not None:
+            self.instrument = instrument
+        if funcao is not None:
+            self.funcao = funcao
+        if city is not None:
+            self.city = city
+        if first_on is not None:
+            self.first_on = first_on
         if avatar_url is not None:
             self.avatar_url = avatar_url
         if biotext is not None:

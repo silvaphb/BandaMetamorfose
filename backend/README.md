@@ -29,6 +29,14 @@ Aplicação feita para desenvolver metodos de desenvolvimento e estruturação d
 
 **NAME:** Nome do usuario.
 
+**INSTRUMENT:** Instrumento do usuario.
+
+**FUNCAO:** Funcao do usuario na banda.
+
+**CITY:** Cidade do usuario.
+
+**FIRST_ON:** Data ou ano em que o usuario entrou na banda.
+
 **AVATAR_URL:** URL da imagem de perfil do usuario.
 
 **BIOTEXT:** Texto curto de biografia do usuario.

@@ -7,6 +7,10 @@ class UserInDTO(BaseModel):
     email: str
     password: str
     name: str = ''
+    instrument: str = ''
+    funcao: str = ''
+    city: str = ''
+    first_on: str = ''
     avatar_url: str = ''
     biotext: str = ''
     description: str = ''
@@ -18,6 +22,10 @@ class UserOutDTO(BaseModel):
     email: str
     password: str
     name: str
+    instrument: str
+    funcao: str
+    city: str
+    first_on: str
     avatar_url: str
     biotext: str
     description: str
@@ -31,6 +39,10 @@ class UserOutDTO(BaseModel):
             id=entity.id,
             email=entity.email,
             name=entity.name,
+            instrument=entity.instrument,
+            funcao=entity.funcao,
+            city=entity.city,
+            first_on=entity.first_on,
             avatar_url=entity.avatar_url,
             biotext=entity.biotext,
             description=entity.description,
@@ -44,6 +56,10 @@ class UserUpdateDTO(BaseModel):
     email: Optional[str] = None
     password: Optional[str] = None
     name: Optional[str] = None
+    instrument: Optional[str] = None
+    funcao: Optional[str] = None
+    city: Optional[str] = None
+    first_on: Optional[str] = None
     avatar_url: Optional[str] = None
     biotext: Optional[str] = None
     description: Optional[str] = None
