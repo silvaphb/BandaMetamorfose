@@ -40,10 +40,8 @@ class UserRepository(IUserRepository):
             return None
 
     def find_by_name(self, name: str) -> UserEntity | None:
-        try:
-            return self.to_entity(User.objects.filter(name=name).first())
-        except User.DoesNotExist:
-            raise None
+        model = User.objects.filter(name=name).first()
+        return self.to_entity(model) if model else None
 
     def list_all(self) -> List[UserEntity]:
         return [self.to_entity(user) for user in User.objects.all()]

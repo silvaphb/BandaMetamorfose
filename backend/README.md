@@ -5,6 +5,8 @@
 Aplicação feita para desenvolver metodos de desenvolvimento e estruturação de projetos em conjunto com o estudo de autenticação Bearer do Django Ninja.
 
 # Endpoints
+O backend permite chamadas CORS do site `https://mandametamorfose.vercel.app` e dos enderecos locais listados em `CORS_ALLOWED_ORIGINS`. Se o frontend usar outro dominio, configure essa variavel no ambiente do backend como uma lista de origens separadas por virgula.
+
 ## Auth
 ```/api/v1/auth/login``` - Realiza login com email e senha retornando access token e refresh token do acesso da conta.
 

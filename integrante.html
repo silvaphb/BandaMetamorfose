@@ -9,12 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="icon" href="img/logo.png">
-
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-  <!-- NAVEGAÇÃO -->
   <header class="navbar">
     <a href="index.html" class="logo">
       <img src="img/logo.png" alt="Logo Metamorfose">
@@ -36,23 +33,19 @@
   <main class="perfil">
     <a href="index.html#integrantes" class="voltar">← Voltar para a banda</a>
 
-    <!-- CARREGANDO -->
-    <div class="estado-pagina" id="estadoCarregando">
+    <div class="estado-pagina" id="estadoCarregando" role="status">
       <img src="img/logo.png" alt="" class="estado-logo">
-      <p>Carregando...</p>
+      <p>Carregando perfil...</p>
     </div>
 
-    <!-- ERRO / NÃO ENCONTRADO -->
-    <div class="estado-pagina" id="estadoErro" hidden>
+    <div class="estado-pagina" id="estadoErro" role="alert" hidden>
       <h2 id="erroTitulo">Integrante não encontrado</h2>
       <p id="erroTexto">Confira o endereço e tente de novo.</p>
       <a href="index.html#integrantes" class="btn btn-principal">Ver a formação</a>
     </div>
 
-    <!-- PERFIL -->
     <div id="conteudo" hidden>
       <div class="perfil-grid">
-
         <div class="perfil-foto revelar">
           <img src="img/logo.png" alt="" id="pFoto">
         </div>
@@ -60,9 +53,7 @@
         <div class="perfil-info revelar">
           <p class="perfil-funcao" id="pFuncao"></p>
           <h1 class="perfil-nome" id="pNome"></h1>
-
           <div id="pBio"></div>
-
           <ul class="perfil-dados" id="pDados"></ul>
 
           <div id="blocoCuriosidades">
@@ -72,10 +63,9 @@
 
           <div class="perfil-redes" id="pRedes"></div>
         </div>
-
       </div>
 
-      <div class="perfil-navegacao" id="pNavegacao">
+      <div class="perfil-navegacao">
         <a href="#" id="linkAnterior" hidden>← Anterior</a>
         <a href="index.html#integrantes">Ver todos</a>
         <a href="#" id="linkProximo" hidden>Próximo →</a>
@@ -85,7 +75,7 @@
 
   <footer class="footer">
     <div class="redes">
-      <a href="#">Instagram</a>
+      <a href="https://www.instagram.com/somos_metamorfose">Instagram</a>
       <a href="#">Spotify</a>
       <a href="login.html">Área da banda</a>
     </div>

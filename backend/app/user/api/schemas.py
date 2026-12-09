@@ -74,6 +74,37 @@ class UserOut(Schema):
             created_at=entity.created_at
         )
 
+class PublicUserOut(Schema):
+    id: UUID
+    name: str
+    instrument: str
+    funcao: str
+    city: str
+    first_on: str
+    years_old: int
+    avatar_url: str
+    biotext: str
+    description: str
+    ins: list[str]
+    social_link: str
+
+    @staticmethod
+    def from_domain(entity):
+        return PublicUserOut(
+            id=entity.id,
+            name=entity.name,
+            instrument=entity.instrument,
+            funcao=entity.funcao,
+            city=entity.city,
+            first_on=entity.first_on,
+            years_old=entity.years_old,
+            avatar_url=entity.avatar_url,
+            biotext=entity.biotext,
+            description=entity.description,
+            ins=entity.ins,
+            social_link=entity.social_link
+        )
+
 class UserUpdate(Schema):
     email: Optional[str] = None
     password: Optional[str] = None

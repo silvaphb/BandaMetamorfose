@@ -1,10 +1,6 @@
 const $ = (id) => document.getElementById(id);
-
-// Esta página é pública: usamos o axios direto (sem o token do api.js),
-// assim, mesmo que exista um token vencido no navegador, nada derruba a página.
 const http = axios.create({ baseURL: API_URL, timeout: 10000 });
 
-// ----- Estados da página -----
 function mostrar(estado) {
   $('estadoCarregando').hidden = estado !== 'carregando';
   $('estadoErro').hidden = estado !== 'erro';
@@ -17,150 +13,145 @@ function mostrarErro(titulo, texto) {
   mostrar('erro');
 }
 
-// ----- Utilidades -----
 function urlDaFoto(caminho) {
   if (!caminho) return 'img/logo.png';
-  return caminho.startsWith('http') ? caminho : `${API_URL}${caminho}`;
+
+  try {
+    const url = new URL(caminho, API_URL);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : 'img/logo.png';
+  } catch {
+    return 'img/logo.png';
+  }
 }
 
-// Só aceita links http(s), bloqueia coisas como "javascript:..."
-function linkSeguro(url) {
+function linkSeguro(valor) {
   try {
-    const u = new URL(url);
-    return ['http:', 'https:'].includes(u.protocol) ? u.href : null;
+    const url = new URL(valor);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
   } catch {
     return null;
   }
 }
 
-function linkDoIntegrante(i) {
-  // >>> CAMPO USADO NO LINK: slug (ex: "joao") ou o próprio nome <<<
-  const chave = i.slug || i.nome;
-  return `integrante.html?nome=${encodeURIComponent(chave)}`;
+function linkDoIntegrante(integrante) {
+  return `integrante.html?nome=${encodeURIComponent(integrante.name)}`;
 }
 
-// ----- Preencher a página -----
-function preencher(u) {
-  document.title = `${u.nome} | METAMORFOSE`;
+function preencher(integrante) {
+  document.title = `${integrante.name} | METAMORFOSE`;
 
   const foto = $('pFoto');
-  foto.src = urlDaFoto(u.foto);
-  foto.alt = `Foto de ${u.nome}`;
-  foto.onerror = () => { foto.src = 'img/logo.png'; };
+  foto.src = urlDaFoto(integrante.avatar_url);
+  foto.alt = `Foto de ${integrante.name}`;
+  foto.onerror = () => {
+    foto.onerror = null;
+    foto.src = 'img/logo.png';
+  };
 
-  $('pFuncao').textContent = u.funcao || '';
-  $('pNome').textContent = u.nome;
+  $('pFuncao').textContent = integrante.funcao || '';
+  $('pNome').textContent = integrante.name;
 
-  // Bio: cada linha em branco vira um parágrafo
   const bio = $('pBio');
   bio.replaceChildren();
-  (u.bio || '').split(/\n+/).filter(t => t.trim()).forEach(texto => {
-    const p = document.createElement('p');
-    p.className = 'perfil-bio';
-    p.textContent = texto;
-    bio.appendChild(p);
-  });
+  (integrante.biotext || '')
+    .split(/\n+/)
+    .map((texto) => texto.trim())
+    .filter(Boolean)
+    .forEach((texto) => {
+      const paragrafo = document.createElement('p');
+      paragrafo.className = 'perfil-bio';
+      paragrafo.textContent = texto;
+      bio.appendChild(paragrafo);
+    });
 
-  // Ficha: só mostra o que estiver preenchido
   const dados = [
-    ['Idade', u.idade ? `${u.idade} anos` : ''],
-    ['Cidade', u.cidade],
-    ['Instrumento', u.instrumento],
-    ['Na banda desde', u.desde]
+    ['Idade', integrante.years_old > 0 ? `${integrante.years_old} anos` : ''],
+    ['Cidade natal', integrante.city],
+    ['Instrumento', integrante.instrument || integrante.description],
+    ['Na banda desde', integrante.first_on]
   ].filter(([, valor]) => valor);
 
-  const ul = $('pDados');
-  ul.replaceChildren();
+  const listaDados = $('pDados');
+  listaDados.replaceChildren();
   dados.forEach(([rotulo, valor]) => {
-    const li = document.createElement('li');
-    const strong = document.createElement('strong');
-    const span = document.createElement('span');
-    strong.textContent = rotulo;
-    span.textContent = valor;
-    li.append(strong, span);
-    ul.appendChild(li);
+    const item = document.createElement('li');
+    const nomeCampo = document.createElement('strong');
+    const valorCampo = document.createElement('span');
+    nomeCampo.textContent = rotulo;
+    valorCampo.textContent = valor;
+    item.append(nomeCampo, valorCampo);
+    listaDados.appendChild(item);
   });
-  ul.hidden = dados.length === 0;
+  listaDados.hidden = dados.length === 0;
 
-  // Curiosidades
-  const curiosidades = u.curiosidades || [];
-  const listaCur = $('pCuriosidades');
-  listaCur.replaceChildren();
-  curiosidades.forEach(texto => {
-    const li = document.createElement('li');
-    li.textContent = texto;
-    listaCur.appendChild(li);
+  const curiosidades = Array.isArray(integrante.ins) ? integrante.ins : [];
+  const listaCuriosidades = $('pCuriosidades');
+  listaCuriosidades.replaceChildren();
+  curiosidades.filter(Boolean).forEach((curiosidade) => {
+    const item = document.createElement('li');
+    item.textContent = curiosidade;
+    listaCuriosidades.appendChild(item);
   });
   $('blocoCuriosidades').hidden = curiosidades.length === 0;
 
-  // Instagram
+  const instagram = linkSeguro(integrante.social_link);
   const redes = $('pRedes');
   redes.replaceChildren();
-  const insta = u.instagram ? linkSeguro(u.instagram) : null;
-  if (insta) {
-    const a = document.createElement('a');
-    a.href = insta;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.className = 'btn btn-contorno';
-    a.textContent = 'Instagram';
-    redes.appendChild(a);
+  if (instagram) {
+    const link = document.createElement('a');
+    link.href = instagram;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'btn btn-contorno';
+    link.textContent = 'Instagram';
+    redes.appendChild(link);
   }
 
   mostrar('conteudo');
-
-  // Garante que os elementos com animação apareçam
-  document.querySelectorAll('#conteudo .revelar').forEach(el => el.classList.add('visivel'));
+  document.querySelectorAll('#conteudo .revelar').forEach((elemento) => {
+    elemento.classList.add('visivel');
+  });
 }
 
-// ----- Anterior / Próximo -----
 async function carregarVizinhos(atual) {
   try {
-    // >>> ROTA QUE LISTA TODOS OS INTEGRANTES <<<
-    const { data: lista } = await http.get('/integrantes');
-    if (!Array.isArray(lista) || lista.length < 2) return;
+    const { data: integrantes } = await http.get('/user/all');
+    if (!Array.isArray(integrantes) || integrantes.length < 2) return;
 
-    const chaveAtual = (atual.slug || atual.nome).toLowerCase();
-    const pos = lista.findIndex(i => (i.slug || i.nome).toLowerCase() === chaveAtual);
-    if (pos === -1) return;
+    const posicao = integrantes.findIndex((integrante) => integrante.id === atual.id);
+    if (posicao < 0) return;
 
-    const anterior = lista[(pos - 1 + lista.length) % lista.length];
-    const proximo = lista[(pos + 1) % lista.length];
-
-    const la = $('linkAnterior');
-    la.href = linkDoIntegrante(anterior);
-    la.hidden = false;
-
-    const lp = $('linkProximo');
-    lp.href = linkDoIntegrante(proximo);
-    lp.hidden = false;
-  } catch {
-    // Se falhar, só ficam sem os botões. A página principal continua funcionando.
+    const anterior = integrantes[(posicao - 1 + integrantes.length) % integrantes.length];
+    const proximo = integrantes[(posicao + 1) % integrantes.length];
+    const linkAnterior = $('linkAnterior');
+    const linkProximo = $('linkProximo');
+    linkAnterior.href = linkDoIntegrante(anterior);
+    linkProximo.href = linkDoIntegrante(proximo);
+    linkAnterior.hidden = false;
+    linkProximo.hidden = false;
+  } catch (erro) {
+    console.error('Não foi possível carregar a navegação entre integrantes.', erro);
   }
 }
 
-// ----- Início -----
 async function iniciar() {
-  const nome = new URLSearchParams(window.location.search).get('nome');
-
-  if (!nome || !nome.trim()) {
+  const nome = new URLSearchParams(window.location.search).get('nome')?.trim();
+  if (!nome) {
     mostrarErro('Nenhum integrante escolhido', 'Volte e clique em um dos integrantes da banda.');
     return;
   }
 
   try {
-    // >>> ROTA PÚBLICA QUE BUSCA UM INTEGRANTE PELO NOME <<<
-    const { data: u } = await http.get(`/integrantes/nome/${encodeURIComponent(nome.trim())}`);
-
-    if (!u || !u.nome) {
+    const { data: integrante } = await http.get('/user/by_name', { params: { name: nome } });
+    if (!integrante || !integrante.name) {
       mostrarErro('Integrante não encontrado', 'Confira o endereço e tente de novo.');
       return;
     }
 
-    preencher(u);
-    carregarVizinhos(u);
+    preencher(integrante);
+    carregarVizinhos(integrante);
   } catch (erro) {
-    if (erro.response && erro.response.status === 404) {
+    if (erro.response?.status === 404) {
       mostrarErro('Integrante não encontrado', 'Confira o endereço e tente de novo.');
     } else {
       mostrarErro('Não foi possível carregar', 'A API está fora do ar ou sem conexão. Tente de novo em instantes.');

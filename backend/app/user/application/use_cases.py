@@ -52,9 +52,9 @@ class ReturnWithNameUserUseCase:
         self.user_repo = user_repo
 
     def execute(self, name: str) -> UserOutDTO:
-        user = self.user_repo.find_by_name(id)
+        user = self.user_repo.find_by_name(name)
         if not user:
-            raise NotFoundUserException('not found user with id')
+            raise NotFoundUserException('not found user with name')
 
         return UserOutDTO.from_domain(user)
 
