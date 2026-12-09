@@ -1123,6 +1123,46 @@ h1, h2, h3 {
   box-shadow: 0 0 20px rgba(123, 44, 191, 0.5);
 }
 
+.seletor-de-cor {
+  display: none;
+  width: 56px;
+  height: 56px;
+  margin: 0.25rem 0 1rem;
+  padding: 5px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--gradiente);
+  border: 1px solid rgba(199, 125, 255, 0.7);
+  border-radius: 50%;
+  box-shadow: 0 0 16px rgba(123, 44, 191, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seletor-de-cor::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.seletor-de-cor::-webkit-color-swatch {
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+}
+
+.seletor-de-cor::-moz-color-swatch {
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+}
+
+.seletor-de-cor:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 22px rgba(199, 125, 255, 0.55);
+}
+
+.seletor-de-cor:focus-visible {
+  outline: 2px solid var(--lilas);
+  outline-offset: 4px;
+}
+
 .quantidade {
   display: inline-flex;
   align-items: center;

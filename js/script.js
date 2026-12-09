@@ -106,7 +106,8 @@ if (produto) {
   const fotoPrincipal = document.getElementById('fotoPrincipal');
   const miniaturas = document.querySelectorAll('.miniatura');
   const tamanhos = document.querySelectorAll('.tamanho');
-  const cores = document.querySelectorAll('.cor')
+  const cores = document.querySelectorAll('.cor');
+  const paletaCor = document.querySelector('.seletor-de-cor');
   const avisoTamanho = document.getElementById('avisoTamanho');
   const avisoCor = document.getElementById('avisoCor');
   const qtdEl = document.getElementById('qtd');
@@ -139,6 +140,11 @@ if (produto) {
       cores.forEach(c => c.classList.remove('ativo'));
       botao.classList.add('ativo');
       corEscolhida = botao.dataset.cor;
+      if (corEscolhida == 'custom') {
+        paletaCor.style.display = 'block';
+      } else {
+        paletaCor.style.display = 'none';
+      }
       avisoTamanho.classList.remove('visivel');
     });
   });
@@ -165,6 +171,9 @@ if (produto) {
     }
 
     console.log(preco * quantidade);
+    if (corEscolhida == "custom") {
+      corEscolhida = paletaCor.textContent
+    }
 
     const mensagem =
       `Olá! Quero comprar a ${nome}.\n\n` +
