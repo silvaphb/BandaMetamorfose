@@ -172,6 +172,7 @@ form.addEventListener('submit', async (e) => {
 
   const dados = {
     name: nome,
+    avatar_url: '',
     funcao: $('funcao').value.trim(),
     biotext: bio.value.trim(),
     years_old: $('idade').value === '' ? null : Number($('idade').value),
@@ -189,7 +190,7 @@ form.addEventListener('submit', async (e) => {
     // >>> ROTA PARA SALVAR OS DADOS (PUT ou PATCH) <<<
     await api.patch('/user/update', dados);
 
-    // Foto vai separada, como arquivo (multipart)
+    /* Foto vai separada, como arquivo (multipart)
     if (fotoNova) {
       const formData = new FormData();
       // >>> NOME DO CAMPO QUE A API ESPERA PARA O ARQUIVO <<<
@@ -201,7 +202,7 @@ form.addEventListener('submit', async (e) => {
       if (data && data.foto) fotoPreview.src = urlDaFoto(data.foto);
       fotoNova = null;
       fotoInput.value = '';
-    }
+    }*/
 
     alterado = false;
     mostrarMsg('Perfil atualizado com sucesso!', true);
